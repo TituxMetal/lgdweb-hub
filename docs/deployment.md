@@ -66,8 +66,8 @@ Run these against `https://hub.lgdweb.fr` after the stack is up:
 - [ ] `/api/health` answers `200` with `{"status":"ok"}`.
 - [ ] `/` answers `200` and shows the project list.
 - [ ] `/projects/snake` answers `200` with the Snake feature.
-- [ ] `/projects/chess/01-introduction/01-what-is-chess` answers `200` with the
-      Chess project's document, not the apex page.
+- [ ] `/projects/chess/story/01-introduction/chapter/01-what-is-chess` answers
+      `200` with the Chess project's document, not the apex page.
 - [ ] `/thumbnails/snake.webp` answers `200` with an image.
 - [ ] `/projects/does-not-exist` answers `200` with the SPA shell and its
       not-found state.
