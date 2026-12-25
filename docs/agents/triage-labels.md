@@ -1,38 +1,51 @@
 # Triage Labels
 
-The skills speak in terms of canonical triage roles. This file maps those roles to the actual
-label strings used in this repo's issue tracker (`TituxMetal/lgdweb-hub`, GitHub).
+The skills speak in terms of canonical roles. This file maps those roles to the label strings
+used in this repo's tracker (`TituxMetal/lgdweb-hub`, GitHub).
 
-## State roles (exactly one per triaged issue)
+## State roles
 
-| Role in the skills | Label in our tracker | Meaning                                  |
-| ------------------ | -------------------- | ---------------------------------------- |
-| `needs-triage`     | `needs-triage`       | Maintainer needs to evaluate this issue  |
-| `needs-info`       | `needs-info`         | Waiting on reporter for more information |
-| `ready-for-agent`  | `ready-for-agent`    | Fully specified, ready for an AFK agent  |
-| `ready-for-human`  | `ready-for-human`    | Requires human implementation            |
-| `wontfix`          | `wontfix`            | Will not be actioned                     |
+| Canonical role | Label in this tracker | Meaning |
+| --- | --- | --- |
+| `needs-triage` | `needs-triage` | Maintainer needs to evaluate this issue |
+| `needs-info` | `needs-info` | Waiting on the reporter for more information |
+| `ready-for-agent` | `ready-for-agent` | Fully specified, ready for an agent |
+| `ready-for-human` | `ready-for-human` | Needs human implementation |
+| `wontfix` | `wontfix` | Will not be actioned |
 
-## Category roles (exactly one per triaged issue)
+## Category roles
 
-| Role in the skills | Label in our tracker | Meaning                     |
-| ------------------ | -------------------- | --------------------------- |
-| `bug`              | `bug`                | Something isn't working     |
-| `enhancement`      | `enhancement`        | New feature or improvement  |
+The triage skill uses two canonical categories. Map them to this repo's labels:
 
-## The spine's own families
+| Canonical category | Label in this tracker | Meaning |
+| --- | --- | --- |
+| `bug` | `bug` | Something is broken |
+| `enhancement` | `enhancement` | New feature or improvement |
 
-Orthogonal to the triage roles above; `triage` leaves them alone.
+## Work types
 
-| Family | Applied by | Meaning |
-|---|---|---|
-| `slice/<n>-<name>` | legacy, from the retired tracker | the old tracker's delivery slice |
-| `area/<subsystem>` | the human, when `ticket` writes a set | the codebase area touched |
-| `review/required`, `review/optional` | the human | the merge gate |
+| Work type | Use |
+| --- | --- |
+| `feature` | New behaviour |
+| `bug` | Something broken |
+| `refactor` | Same behaviour, better shape |
+| `docs` | Documentation |
+| `chore` | Maintenance, dependencies |
+| `deploy` | Delivery, CI, infrastructure |
 
-`ready-for-agent` is the label the spine (`orchestrator spec` / `ticket`) applies to a gated
-spec and to its tickets: it is the repo's mapping of the AFK-ready role, and it is applied on
-top of the families above, never instead of them.
+Apply **exactly one** work type at issue creation.
+
+An issue carries three labels: one category, one work type, one state.
+
+- A bug carries `bug` for both the category and the work type, so it is one label.
+- An enhancement carries `enhancement` plus its work type: `feature`, `refactor`, `docs`,
+  `chore` or `deploy`.
+
+The triage skill applies the category and the state; the work type is applied at creation.
+Extra work-type labels are not triage roles and do not conflict with the skill's "one
+category, one state" rule.
+
+## When a skill mentions a role
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding
-label string from these tables.
+label string from this file.
