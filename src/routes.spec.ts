@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { routes } from '~/App'
-import { PROJECT_ROUTE_PATTERN } from '~/data/projects'
-import { CHESS_BRANCH, chapterPath, completionPath } from '~/features/chess/lib/routes'
+import { PROJECT_ROUTE_PATTERN, projectPath } from '~/data/projects'
 import { findRoute, type RouteDefinition } from '~/lib/router'
 
 /**
@@ -11,9 +10,11 @@ import { findRoute, type RouteDefinition } from '~/lib/router'
  * The three URLs are the ones the feature's own links produce, which the ticket
  * requires to survive a direct reload.
  */
+const CHESS_BRANCH = projectPath('chess')
+
 const DEEP_CHESS_URLS = [
-  chapterPath('01-introduction', '01-what-is-chess'),
-  completionPath('01-introduction')
+  `${CHESS_BRANCH}/story/01-introduction/chapter/01-what-is-chess`,
+  `${CHESS_BRANCH}/story/01-introduction/completion`
 ]
 
 const CHESS_INTERNAL_URLS = [CHESS_BRANCH, ...DEEP_CHESS_URLS]
