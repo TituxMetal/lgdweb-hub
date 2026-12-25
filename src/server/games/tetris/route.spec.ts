@@ -1,14 +1,16 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
+import { websocket } from 'hono/bun'
 import {
   GRID_HEIGHT,
   GRID_WIDTH,
+  MAX_MESSAGE_LENGTH,
   type PeerCell,
   type PeerGrid,
   type PeerSnapshot,
   ROOM_CODE_LENGTH,
   type ServerMessage
 } from '~/shared/tetrisProtocol'
-import server from '../../index'
+import { app } from '../../index'
 import { MAX_JOIN_ATTEMPTS } from './room'
 import { tetrisRoute } from './route'
 
@@ -129,7 +131,12 @@ const seated = async (): Promise<{ host: Peer; guest: Peer; code: string }> => {
 }
 
 beforeAll(() => {
-  const runtime = Bun.serve({ ...server, port: 0, hostname: '127.0.0.1' })
+  const runtime = Bun.serve({
+    port: 0,
+    hostname: '127.0.0.1',
+    fetch: app.fetch,
+    websocket: { ...websocket, maxPayloadLength: MAX_MESSAGE_LENGTH }
+  })
   endpoint = `ws://127.0.0.1:${runtime.port}/ws/tetris`
 })
 
