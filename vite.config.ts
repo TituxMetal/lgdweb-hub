@@ -16,7 +16,7 @@ import { renderProjectDocument, renderSiteDocument } from './src/lib/siteMetadat
  */
 const API_SERVER = '127.0.0.1:3001'
 
-const DEFAULT_SITE_URL = 'https://lgdweb.fr'
+const DEFAULT_SITE_URL = 'https://hub.lgdweb.fr'
 
 /**
  * One HTML document per old project, emitted after the bundle is written: the
