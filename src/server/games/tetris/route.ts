@@ -7,7 +7,7 @@ import {
   type ServerMessage,
   type TetrisErrorCode
 } from '~/shared/tetrisProtocol'
-import { MAX_JOIN_ATTEMPTS, type PeerSocket, RECOVERY_BY_CODE, RoomRegistry } from './room'
+import { createRoomRegistry, MAX_JOIN_ATTEMPTS, type PeerSocket, RECOVERY_BY_CODE } from './room'
 
 /**
  * The Tetris endpoint, as one route group: `GET /ws/tetris`, upgraded on the Bun
@@ -23,7 +23,7 @@ import { MAX_JOIN_ATTEMPTS, type PeerSocket, RECOVERY_BY_CODE, RoomRegistry } fr
  * quiet one on both ends.
  */
 
-const registry = new RoomRegistry()
+const registry = createRoomRegistry()
 
 /** One open endpoint connection. */
 type Connection = {
