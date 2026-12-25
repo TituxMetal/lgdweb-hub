@@ -68,6 +68,18 @@ const CopyLink = ({ link }: { link: string }) => {
     return () => clearTimeout(timer)
   }, [copied])
 
+  const copy = async (): Promise<void> => {
+    const clipboard = navigator.clipboard
+    if (clipboard === undefined) return
+
+    try {
+      await clipboard.writeText(link)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
+
   return (
     <button
       type='button'
@@ -75,10 +87,7 @@ const CopyLink = ({ link }: { link: string }) => {
         // Focus goes back to the page, so the space bar drops the piece instead of
         // copying a second time — the same reason the other controls let go.
         event.currentTarget.blur()
-        void navigator.clipboard
-          ?.writeText(link)
-          .then(() => setCopied(true))
-          .catch(() => setCopied(false))
+        void copy()
       }}
       className={SECONDARY_BUTTON}
     >
