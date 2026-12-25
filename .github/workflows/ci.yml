@@ -84,7 +84,7 @@ jobs:
           snake_status=$(curl --silent --output "$smoke_dir/snake.html" --write-out '%{http_code}' "$base_url/projects/snake")
           thumbnail_status=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base_url/thumbnails/snake.webp")
           unknown_status=$(curl --silent --output "$smoke_dir/unknown.html" --write-out '%{http_code}' "$base_url/projects/does-not-exist")
-          deep_status=$(curl --silent --output "$smoke_dir/deep.html" --write-out '%{http_code}' "$base_url/projects/chess/01-introduction/01-what-is-chess")
+          deep_status=$(curl --silent --output "$smoke_dir/deep.html" --write-out '%{http_code}' "$base_url/projects/chess/story/01-introduction/chapter/01-what-is-chess")
 
           kill "$server_pid"
           wait "$server_pid" 2>/dev/null || true
@@ -146,7 +146,7 @@ jobs:
           # A feature's own sub-route carries no file, but it must still unfurl as
           # its project rather than as the apex.
           if [ "$deep_status" != 200 ]; then
-            echo "GET /projects/chess/01-introduction/01-what-is-chess returned $deep_status, expected 200"
+            echo "GET /projects/chess/story/01-introduction/chapter/01-what-is-chess returned $deep_status, expected 200"
             exit 1
           fi
 
@@ -160,7 +160,7 @@ jobs:
           echo 'GET /projects/snake -> 200 with <meta property="og:title" content="Snake Game"'
           echo "GET /thumbnails/snake.webp -> $thumbnail_status"
           echo 'GET /projects/does-not-exist -> 200 with <div id="root">'
-          echo 'GET /projects/chess/01-introduction/01-what-is-chess -> 200 with the Chess Game document'
+          echo 'GET /projects/chess/story/01-introduction/chapter/01-what-is-chess -> 200 with the Chess Game document'
 
       - name: No component specs
         run: |
@@ -274,7 +274,7 @@ jobs:
           thumbnail_status=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base_url/thumbnails/snake.webp")
           unknown_status=$(curl --silent --output "$probe_dir/unknown.html" --write-out '%{http_code}' "$base_url/projects/does-not-exist")
           root_status=$(curl --silent --output "$probe_dir/root.html" --write-out '%{http_code}' "$base_url/")
-          deep_status=$(curl --silent --output "$probe_dir/deep.html" --write-out '%{http_code}' "$base_url/projects/chess/01-introduction/01-what-is-chess")
+          deep_status=$(curl --silent --output "$probe_dir/deep.html" --write-out '%{http_code}' "$base_url/projects/chess/story/01-introduction/chapter/01-what-is-chess")
 
           if [ "$snake_status" != 200 ]; then
             echo "GET /projects/snake returned $snake_status, expected 200"
@@ -314,7 +314,7 @@ jobs:
           fi
 
           if [ "$deep_status" != 200 ]; then
-            echo "GET /projects/chess/01-introduction/01-what-is-chess returned $deep_status, expected 200"
+            echo "GET /projects/chess/story/01-introduction/chapter/01-what-is-chess returned $deep_status, expected 200"
             docker logs "$container"
             exit 1
           fi
@@ -329,7 +329,7 @@ jobs:
           echo 'GET /projects/snake -> 200 with <meta property="og:title" content="Snake Game"'
           echo "GET /thumbnails/snake.webp -> $thumbnail_status"
           echo 'GET /projects/does-not-exist -> 200 with <div id="root">'
-          echo 'GET /projects/chess/01-introduction/01-what-is-chess -> 200 with the Chess Game document'
+          echo 'GET /projects/chess/story/01-introduction/chapter/01-what-is-chess -> 200 with the Chess Game document'
 
           cat > "$probe_dir/upgrade.js" <<'PROBE'
           const endpoint = 'ws://127.0.0.1:3000/ws/tetris'
