@@ -56,7 +56,7 @@ jobs:
           base_url=http://127.0.0.1:3000
           smoke_dir=$(mktemp -d)
 
-          bun src/server/index.ts &
+          bun src/server/main.ts &
           server_pid=$!
           cleanup() {
             kill "$server_pid" 2>/dev/null || true
