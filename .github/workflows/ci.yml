@@ -113,7 +113,7 @@ jobs:
           # is already in the template, so it cannot tell a rewritten document
           # from one whose rewrite silently stopped running.
           if ! grep --quiet '<!-- lgdweb:metadata -->' "$smoke_dir/root.html" ||
-             ! grep --quiet '<meta property="og:url" content="https://lgdweb.fr/">' "$smoke_dir/root.html"; then
+             ! grep --quiet '<meta property="og:url" content="https://hub.lgdweb.fr/">' "$smoke_dir/root.html"; then
             echo 'GET / did not serve the rewritten apex document: missing the metadata marker or og:url'
             exit 1
           fi
@@ -307,7 +307,7 @@ jobs:
           fi
 
           if ! grep --quiet '<!-- lgdweb:metadata -->' "$probe_dir/root.html" ||
-             ! grep --quiet '<meta property="og:url" content="https://lgdweb.fr/">' "$probe_dir/root.html"; then
+             ! grep --quiet '<meta property="og:url" content="https://hub.lgdweb.fr/">' "$probe_dir/root.html"; then
             echo 'GET / did not serve the rewritten apex document: missing the metadata marker or og:url'
             docker logs "$container"
             exit 1

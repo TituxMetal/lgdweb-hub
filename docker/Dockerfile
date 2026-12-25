@@ -16,7 +16,7 @@ COPY public/ ./public/
 
 # The build emits one document per project, with absolute social URLs: the origin
 # has to be known while Vite runs, so it is a build argument, not a runtime one.
-ARG SITE_URL=https://lgdweb.fr
+ARG SITE_URL=https://hub.lgdweb.fr
 ENV SITE_URL=$SITE_URL
 
 RUN bun run build

@@ -13,7 +13,7 @@ const template = `<!doctype html>
   </body>
 </html>`
 
-const siteUrl = 'https://lgdweb.fr'
+const siteUrl = 'https://hub.lgdweb.fr'
 
 const snake: DocumentProject = {
   slug: 'snake',
@@ -30,19 +30,19 @@ describe('renderSiteDocument', () => {
 
     expect(document).toContain('<title>lgdweb — vitrine de projets</title>')
     expect(document).toContain('<meta name="description" content="Vieux projets')
-    expect(document).toContain('<link rel="canonical" href="https://lgdweb.fr/">')
+    expect(document).toContain('<link rel="canonical" href="https://hub.lgdweb.fr/">')
     expect(document).toContain('<meta property="og:type" content="website">')
     expect(document).toContain('<meta property="og:site_name" content="lgdweb">')
     expect(document).toContain('<meta property="og:locale" content="fr_FR">')
     expect(document).toContain('<meta property="og:title" content="lgdweb — vitrine de projets">')
-    expect(document).toContain('<meta property="og:url" content="https://lgdweb.fr/">')
+    expect(document).toContain('<meta property="og:url" content="https://hub.lgdweb.fr/">')
     expect(document).toContain('<meta name="twitter:card" content="summary">')
     expect(document).toContain('<div id="root">')
   })
 
   it('normalizes a trailing slash on the origin', () => {
-    expect(renderSiteDocument(template, 'https://lgdweb.fr/')).toContain(
-      '<meta property="og:url" content="https://lgdweb.fr/">'
+    expect(renderSiteDocument(template, 'https://hub.lgdweb.fr/')).toContain(
+      '<meta property="og:url" content="https://hub.lgdweb.fr/">'
     )
   })
 
@@ -61,7 +61,7 @@ describe('renderProjectDocument', () => {
 
     expect(document).toContain('<title>Snake Game — lgdweb</title>')
     expect(document).toContain(`<meta name="description" content="Reprise du Snake d'arcade.">`)
-    expect(document).toContain('<link rel="canonical" href="https://lgdweb.fr/projects/snake">')
+    expect(document).toContain('<link rel="canonical" href="https://hub.lgdweb.fr/projects/snake">')
     expect(document).toContain('<meta property="og:type" content="website">')
     expect(document).toContain('<meta property="og:site_name" content="lgdweb">')
     expect(document).toContain('<meta property="og:locale" content="fr_FR">')
@@ -70,15 +70,15 @@ describe('renderProjectDocument', () => {
       '<meta property="og:description" content="Reprise du Snake d\'arcade.">'
     )
     expect(document).toContain(
-      '<meta property="og:url" content="https://lgdweb.fr/projects/snake">'
+      '<meta property="og:url" content="https://hub.lgdweb.fr/projects/snake">'
     )
     expect(document).toContain(
-      '<meta property="og:image" content="https://lgdweb.fr/thumbnails/snake.webp">'
+      '<meta property="og:image" content="https://hub.lgdweb.fr/thumbnails/snake.webp">'
     )
     expect(document).toContain('<meta property="og:image:alt" content="Snake Game">')
     expect(document).toContain('<meta name="twitter:card" content="summary_large_image">')
     expect(document).toContain(
-      '<meta name="twitter:image" content="https://lgdweb.fr/thumbnails/snake.webp">'
+      '<meta name="twitter:image" content="https://hub.lgdweb.fr/thumbnails/snake.webp">'
     )
     expect(document).not.toContain('lgdweb — vitrine de projets')
   })
