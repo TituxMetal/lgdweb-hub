@@ -1,7 +1,7 @@
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
+import { CellState, type Grid, type GridSize } from '../game-of-life.types'
 import { CELL_SIZE, type Cursor, paintGrid } from '../lib/canvas'
 import { isAlive } from '../lib/grid'
-import { CellState, type Grid, type GridSize } from '../types'
 
 type GameCanvasProps = {
   grid: Grid

@@ -1,4 +1,4 @@
-import type { Card, SymbolId } from '../types'
+import type { Card, SymbolId } from '../memory.types'
 
 /** The deck the 2018 markup deals, in its own order (index.html:12-59). */
 export const SYMBOLS: ReadonlyArray<SymbolId> = [

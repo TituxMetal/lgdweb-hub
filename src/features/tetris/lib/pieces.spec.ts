@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { Shape } from '../types'
+import type { Shape } from '../tetris.types'
 import {
   createShape,
   PIECE_CLASSES,

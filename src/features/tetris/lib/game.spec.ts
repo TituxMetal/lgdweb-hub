@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { Board, GameState, PieceType, Position, Shape } from '../types'
+import type { Board, GameState, PieceType, Position, Shape } from '../tetris.types'
 import { createBoard } from './board'
 import {
   createInitialState,

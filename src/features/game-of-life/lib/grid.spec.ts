@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { CellState, type Grid, type Neighbourhood } from '../types'
+import { CellState, type Grid, type Neighbourhood } from '../game-of-life.types'
 import {
   countAliveNeighbours,
   createGrid,

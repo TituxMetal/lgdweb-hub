@@ -1,4 +1,4 @@
-import type { Apple, Cell, GridSize, Snake } from '../types'
+import type { Apple, Cell, GridSize, Snake } from '../snake.types'
 
 const MAX_RETRIES = 1000
 

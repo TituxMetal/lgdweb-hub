@@ -8,7 +8,7 @@ import {
   togglePause,
   rotate as turn
 } from '../lib/game'
-import type { GameState, Move, Turn } from '../types'
+import type { GameState, Move, Turn } from '../tetris.types'
 
 /**
  * What one key does, by `KeyboardEvent.code`. The original listened for the key

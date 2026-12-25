@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { Cell } from '../types'
+import type { Cell } from '../snake.types'
 import { createApple, placeApple } from './apple'
 import { createSnake } from './snake'
 

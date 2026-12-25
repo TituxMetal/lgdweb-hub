@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { Cell, GameState, GridSize } from '../types'
+import type { Cell, GameState, GridSize } from '../snake.types'
 import { computeDelay, createInitialState, start, tick } from './game'
 import { createSnake } from './snake'
 

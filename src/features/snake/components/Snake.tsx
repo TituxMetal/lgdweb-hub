@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { BackToList } from '~/components/BackToList'
 import { useSnakeGame } from '../hooks/useSnakeGame'
 import { MAX_HIGH_SCORES } from '../lib/highScore'
-import type { Direction, GameStatus, GridSize } from '../types'
+import type { Direction, GameStatus, GridSize } from '../snake.types'
 import { SnakeCanvas } from './SnakeCanvas'
 import { TouchControls } from './TouchControls'
 

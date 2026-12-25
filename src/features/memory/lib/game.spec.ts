@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { GameState, SymbolId } from '../types'
+import type { GameState, SymbolId } from '../memory.types'
 import { SYMBOLS } from './deck'
 import { createGameState, flip, MISS_DELAY_MS, resolvePair } from './game'
 

@@ -1,4 +1,4 @@
-import type { Move, Turn } from '../types'
+import type { Move, Turn } from '../tetris.types'
 
 type ControlsProps = {
   running: boolean

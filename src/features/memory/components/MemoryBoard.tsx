@@ -1,4 +1,4 @@
-import type { Card } from '../types'
+import type { Card } from '../memory.types'
 import { MemoryCard } from './MemoryCard'
 
 type MemoryBoardProps = {

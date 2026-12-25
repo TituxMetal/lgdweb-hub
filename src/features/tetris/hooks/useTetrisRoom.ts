@@ -4,7 +4,7 @@ import { clientId } from '../lib/clientId'
 import { clearCodeFragment, codeFromFragment, writeCodeFragment } from '../lib/roomLink'
 import { createRoomSession, type RoomSession } from '../lib/roomSession'
 import { toPeerSnapshot } from '../lib/snapshot'
-import type { GameState } from '../types'
+import type { GameState } from '../tetris.types'
 
 /** Where a room stands, from the visitor's side. */
 export type RoomPhase =

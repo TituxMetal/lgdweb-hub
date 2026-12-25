@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { Board } from '../types'
+import type { Board } from '../tic-tac-toe.types'
 import {
   BOARD_POSITIONS,
   createBoard,

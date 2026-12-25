@@ -1,4 +1,4 @@
-import type { Direction, GameStatus } from '../types'
+import type { Direction, GameStatus } from '../snake.types'
 
 type TouchControlsProps = {
   onDirection: (direction: Direction) => void

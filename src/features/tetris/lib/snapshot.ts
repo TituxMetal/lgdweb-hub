@@ -1,5 +1,5 @@
 import type { PeerSnapshot } from '~/shared/tetrisProtocol'
-import type { GameState } from '../types'
+import type { GameState } from '../tetris.types'
 import { displayBoard } from './board'
 
 /**

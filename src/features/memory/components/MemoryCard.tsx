@@ -5,7 +5,7 @@ import gitLogo from '../assets/gitLogo.svg'
 import html5Logo from '../assets/html5Logo.svg'
 import javascriptLogo from '../assets/javascriptLogo.svg'
 import sassLogo from '../assets/sassLogo.svg'
-import type { Card, SymbolId } from '../types'
+import type { Card, SymbolId } from '../memory.types'
 
 type SymbolFace = {
   label: string

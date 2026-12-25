@@ -1,4 +1,4 @@
-import type { Cell } from '../types'
+import type { Cell } from '../tic-tac-toe.types'
 
 type SquareProps = {
   position: number

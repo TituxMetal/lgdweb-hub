@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { drawFrame } from '../lib/draw'
-import type { GameState } from '../types'
+import type { GameState } from '../snake.types'
 
 type SnakeCanvasProps = {
   state: GameState

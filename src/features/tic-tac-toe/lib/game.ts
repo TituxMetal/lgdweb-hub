@@ -1,4 +1,4 @@
-import type { GameState, Mark, PlayerKey } from '../types'
+import type { GameState, Mark, PlayerKey } from '../tic-tac-toe.types'
 import { createBoard, findWinner, isBoardFull, markForMove, placeMark } from './rules'
 
 /** `X` is "Joueur un" and `O` is "Joueur deux" (app.js:1-2, :49-59). */
