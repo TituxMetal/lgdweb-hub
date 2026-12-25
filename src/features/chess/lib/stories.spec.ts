@@ -22,7 +22,7 @@ const positionOf = (key: string): string => {
 }
 
 /** The move-based question a chapter asks, which is the only kind this spec plays. */
-function moveQuestion(key: string) {
+const moveQuestion = (key: string) => {
   const found = chapters.find((entry) => entry.key === key)
   const question = found?.chapter.question
 
