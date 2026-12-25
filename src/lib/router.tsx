@@ -132,6 +132,8 @@ export const useCurrentPath = (): string =>
 /** Matches the current path against `pattern` and returns its params, or `null`. */
 export const useRouteParams = <P extends Params = Params>(pattern: string): P | null => {
   const path = useCurrentPath()
+  // The caller names the params its own pattern captures; `matchRoute` returns the
+  // shared string map because it reads an arbitrary pattern.
   return matchRoute(path, pattern) as P | null
 }
 
@@ -208,6 +210,8 @@ export const findRoute = <P extends Params = Params>(
         ? matchRoutePrefix(path, route.pattern)
         : matchRoute(path, route.pattern)
 
+    // As in `useRouteParams`: the generic is the caller's contract for the pattern
+    // it passes, while the matcher itself works on the shared string map.
     if (params) return { route, params: params as P }
   }
 

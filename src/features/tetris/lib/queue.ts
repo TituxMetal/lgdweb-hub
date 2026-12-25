@@ -1,4 +1,4 @@
-import type { PieceType, Rng } from '../types'
+import type { PieceType, Rng } from '../tetris.types'
 import { PIECE_TYPES } from './pieces'
 
 /**
@@ -32,11 +32,13 @@ export const drawNext = (
   rng: Rng = Math.random
 ): { type: PieceType; queue: PieceType[] } => {
   const dealt = queue.length > 0 ? [...queue] : createBag(rng)
+  const [type, ...rest] = dealt
+
   // Reading an array type is `| undefined` under `noUncheckedIndexedAccess`, and
   // the head of a queue is always a piece: `createBag` deals seven, and only the
-  // *tail* of a queue can be empty. The assertion says that, rather than widening
-  // the return type for a case that cannot happen.
-  const type = dealt.shift() as PieceType
+  // *tail* of a queue can be empty. The guard states that impossible case instead
+  // of widening the return type for it.
+  if (type === undefined) throw new Error('a piece queue cannot be empty')
 
-  return { type, queue: dealt.length > 0 ? dealt : createBag(rng) }
+  return { type, queue: rest.length > 0 ? rest : createBag(rng) }
 }

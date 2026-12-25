@@ -172,6 +172,8 @@ export const tetrisRoute = new Hono().get(
 
     return {
       onOpen: (_event, ws) => {
+        // `hono/bun`'s upgrade hands over `ws.raw` already carrying the runtime's
+        // Bun socket data shape; the context type does not expose that parameter.
         connection.raw = ws.raw as Bun.ServerWebSocket<BunWebSocketData>
         connection.lastSeen = Date.now()
         connections.add(connection)

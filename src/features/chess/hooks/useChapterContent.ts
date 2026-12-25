@@ -9,6 +9,8 @@ import { chapterFile } from '../lib/chapterFile'
 const CHAPTER_TEXTS = import.meta.glob('../stories/*/*.md', {
   query: '?raw',
   import: 'default'
+  // `import.meta.glob` is typed as a generic record; the query above guarantees a
+  // raw string loader per matched file, which is what the hook calls.
 }) as Record<string, () => Promise<string>>
 
 /**
