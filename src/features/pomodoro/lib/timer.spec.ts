@@ -5,7 +5,7 @@ import {
   PRESETS,
   remainingSeconds,
   secondsFromMinutes
-} from '~/features/pomodoro/lib/timer'
+} from './timer'
 
 describe('pomodoro presets', () => {
   it('keeps the 2018 original’s four lengths, in its order', () => {
