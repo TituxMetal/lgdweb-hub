@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { BOARD_HEIGHT, BOARD_WIDTH } from '../lib/board'
 import { PIECE_CLASSES } from '../lib/pieces'
-import type { Board as BoardGrid } from '../types'
+import type { Board as BoardGrid } from '../tetris.types'
 import { flattenCells } from './cells'
 
 type BoardProps = {

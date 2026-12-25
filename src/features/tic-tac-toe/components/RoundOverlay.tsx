@@ -1,5 +1,5 @@
 import { PLAYER_LABELS } from '../lib/game'
-import type { RoundOutcome, Score } from '../types'
+import type { RoundOutcome, Score } from '../tic-tac-toe.types'
 
 type RoundOverlayProps = {
   outcome: RoundOutcome

@@ -1,4 +1,4 @@
-import type { Pattern } from '../types'
+import type { Pattern } from '../game-of-life.types'
 
 /**
  * The patterns a visitor can stamp on the board — the handful of shapes the Game

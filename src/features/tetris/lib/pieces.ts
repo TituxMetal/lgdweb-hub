@@ -1,5 +1,5 @@
 import { TETROMINOES } from '~/shared/tetrisProtocol'
-import type { PieceType, Position, Shape, Turn } from '../types'
+import type { PieceType, Position, Shape, Turn } from '../tetris.types'
 
 /**
  * The piece rules, taken from the original's `Piece.js`: the seven tetrominoes as

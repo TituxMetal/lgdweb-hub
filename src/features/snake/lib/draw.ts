@@ -1,4 +1,4 @@
-import type { GameState } from '../types'
+import type { GameState } from '../snake.types'
 
 // Half-pixel offset (+ 0.5) on integer coordinates keeps 1px lines crisp:
 // without it, canvas spreads the stroke across two physical pixels and the

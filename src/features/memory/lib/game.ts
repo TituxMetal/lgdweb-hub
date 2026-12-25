@@ -1,4 +1,4 @@
-import type { GameState } from '../types'
+import type { GameState } from '../memory.types'
 import { createDeck } from './deck'
 
 /**

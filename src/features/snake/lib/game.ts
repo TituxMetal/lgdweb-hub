@@ -1,4 +1,4 @@
-import type { GameState, GridSize } from '../types'
+import type { GameState, GridSize } from '../snake.types'
 import { placeApple } from './apple'
 import { advance, createSnake, hasCollided, isEatingApple } from './snake'
 

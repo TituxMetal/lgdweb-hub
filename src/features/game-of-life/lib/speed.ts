@@ -1,4 +1,4 @@
-import type { Speed } from '../types'
+import type { Speed } from '../game-of-life.types'
 
 /**
  * The speeds the viewer offers. The original had none — the viewer is the half

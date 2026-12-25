@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { PieceType } from '../types'
+import type { PieceType } from '../tetris.types'
 import { PIECE_TYPES } from './pieces'
 import { createBag, drawNext } from './queue'
 

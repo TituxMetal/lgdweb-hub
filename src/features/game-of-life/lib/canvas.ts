@@ -1,4 +1,4 @@
-import { CellState, type Grid, type GridSize } from '../types'
+import { CellState, type Grid, type GridSize } from '../game-of-life.types'
 
 /** The original measured its 40px cells against the viewport; the column re-derives them. */
 export const CELL_SIZE = 24

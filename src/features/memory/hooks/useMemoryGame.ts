@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { loadBestRuns, recordRun } from '../lib/bestRuns'
 import { createGameState, flip, MISS_DELAY_MS, resolvePair } from '../lib/game'
-import type { GameState } from '../types'
+import type { GameState } from '../memory.types'
 
 type UseMemoryGameResult = {
   state: GameState

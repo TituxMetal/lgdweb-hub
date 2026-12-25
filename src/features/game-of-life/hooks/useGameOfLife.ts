@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { CellState, Grid, GridSize } from '../game-of-life.types'
 import {
   createGrid,
   nextGeneration,
@@ -9,7 +10,6 @@ import {
 } from '../lib/grid'
 import { DEFAULT_PATTERN_ID, patternById } from '../lib/patterns'
 import { DEFAULT_SPEED_ID, speedInterval } from '../lib/speed'
-import type { CellState, Grid, GridSize } from '../types'
 
 type UseGameOfLifeInput = {
   size: GridSize

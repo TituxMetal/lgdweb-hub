@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createInitialState, start as startGame, tick } from '../lib/game'
 import { loadHighScores, recordScore } from '../lib/highScore'
 import { isReversal, setDirection as setSnakeDirection } from '../lib/snake'
-import type { Direction, GameState, GameStatus, GridSize } from '../types'
+import type { Direction, GameState, GameStatus, GridSize } from '../snake.types'
 
 const MAX_QUEUED_DIRECTIONS = 2
 

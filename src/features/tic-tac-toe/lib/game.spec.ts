@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { GameState } from '../types'
+import type { GameState } from '../tic-tac-toe.types'
 import { createInitialState, currentPlayer, play, startNextRound } from './game'
 
 /** Plays a list of cell positions, one click each, from the current state. */

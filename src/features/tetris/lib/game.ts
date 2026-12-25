@@ -1,4 +1,4 @@
-import type { GameState, Move, Piece, Rng, Turn } from '../types'
+import type { GameState, Move, Piece, Rng, Turn } from '../tetris.types'
 import { BOARD_WIDTH, collides, createBoard, merge, sweep } from './board'
 import { createShape, rotateShape, spawnPosition } from './pieces'
 import { createBag, drawNext } from './queue'

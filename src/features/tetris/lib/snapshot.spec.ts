@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { GRID_HEIGHT, GRID_WIDTH, parseClientMessage } from '~/shared/tetrisProtocol'
-import type { GameState } from '../types'
+import type { GameState } from '../tetris.types'
 import { createInitialState } from './game'
 import { createShape } from './pieces'
 import { toPeerSnapshot } from './snapshot'

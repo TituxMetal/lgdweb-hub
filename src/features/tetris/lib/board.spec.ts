@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { Board, Cell, PieceType } from '../types'
+import type { Board, Cell, PieceType } from '../tetris.types'
 import { BOARD_HEIGHT, BOARD_WIDTH, collides, createBoard, merge, sweep } from './board'
 import { createShape, PIECE_TYPES, spawnPosition } from './pieces'
 

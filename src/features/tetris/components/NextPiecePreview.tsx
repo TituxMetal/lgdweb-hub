@@ -1,5 +1,5 @@
 import { createShape, PIECE_CLASSES, trimShape } from '../lib/pieces'
-import type { PieceType } from '../types'
+import type { PieceType } from '../tetris.types'
 import { flattenCells } from './cells'
 
 type NextPiecePreviewProps = {

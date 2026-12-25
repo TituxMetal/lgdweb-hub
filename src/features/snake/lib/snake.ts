@@ -1,4 +1,4 @@
-import type { Apple, Cell, Direction, GridSize, Snake } from '../types'
+import type { Apple, Cell, Direction, GridSize, Snake } from '../snake.types'
 
 const OPPOSITES: Record<Direction, Direction> = {
   up: 'down',

@@ -1,4 +1,10 @@
-import { CellState, type Grid, type GridSize, type Neighbourhood, type Pattern } from '../types'
+import {
+  CellState,
+  type Grid,
+  type GridSize,
+  type Neighbourhood,
+  type Pattern
+} from '../game-of-life.types'
 import { GLIDER_CELLS } from './patterns'
 
 /**

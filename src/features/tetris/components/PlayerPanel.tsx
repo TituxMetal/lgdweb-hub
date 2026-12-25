@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { displayBoard } from '../lib/board'
-import type { GameState, Move, Turn } from '../types'
+import type { GameState, Move, Turn } from '../tetris.types'
 import { Board } from './Board'
 import { Controls } from './Controls'
 import { NextPiecePreview } from './NextPiecePreview'

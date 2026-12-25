@@ -1,6 +1,6 @@
 import { BackToList } from '~/components/BackToList'
+import type { GridSize } from '../game-of-life.types'
 import { useGameOfLife } from '../hooks/useGameOfLife'
-import type { GridSize } from '../types'
 import { Controls } from './Controls'
 import { GameCanvas } from './GameCanvas'
 

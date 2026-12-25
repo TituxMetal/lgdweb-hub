@@ -1,4 +1,4 @@
-import type { Board, Mark } from '../types'
+import type { Board, Mark } from '../tic-tac-toe.types'
 
 /** The nine cells, in reading order. Grid positions are stable: nothing reorders a board. */
 export const BOARD_POSITIONS = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const
