@@ -139,24 +139,118 @@ const createSeatToken = (): string =>
  */
 const normalize = (code: string): string => code.trim().toUpperCase()
 
-export class RoomRegistry {
+/**
+ * The registry the endpoint holds for its lifetime: one closure around the rooms
+ * map, so the state stays private and each endpoint call is a plain function of
+ * it. A closure rather than a class because the Hono profile keeps the class
+ * exception out of this stack.
+ */
+export const createRoomRegistry = () => {
   /** Rooms by code, minted and dropped as they are created and emptied. */
-  private readonly rooms = new Map<string, Room>()
+  const rooms = new Map<string, Room>()
+
+  /**
+   * A timer that never holds the process open on its own: the server lives
+   * because it serves, and a test that stops the server must not wait out a grace.
+   */
+  const expire = (release: () => void): Timer => {
+    const timer = setTimeout(release, SEAT_GRACE_MS)
+    timer.unref()
+
+    return timer
+  }
+
+  /** A fresh seat, its socket the one that asked for it and its token freshly minted. */
+  const seat = (room: Room, clientId: string, state: PeerSnapshot, socket: PeerSocket): Seat => {
+    const seat: Seat = { clientId, token: createSeatToken(), socket, state, expiry: null }
+    room.seats.set(clientId, seat)
+
+    return seat
+  }
+
+  /**
+   * The same identity, on a new socket: the seat is kept — its place in the room,
+   * and which of the two it is — and the socket that holds it moves to the one
+   * asking. The socket left behind is closed with the code that tells it the seat
+   * is not its own any more, so the tab that lost it does not reconnect in a
+   * loop against the tab that took it.
+   */
+  const reclaim = (seat: Seat, state: PeerSnapshot, socket: PeerSocket): void => {
+    const previous = seat.socket
+
+    if (seat.expiry !== null) {
+      clearTimeout(seat.expiry)
+      seat.expiry = null
+    }
+
+    seat.socket = socket
+    seat.state = state
+
+    if (previous !== null && previous !== socket) {
+      previous.close(SEAT_TAKEN_CLOSE_CODE, 'seat reclaimed')
+    }
+  }
+
+  /**
+   * Every seat, as each of them is told the room stands — with its own token and
+   * nobody else's: the roster names the players, and only the seat being written
+   * to is told the proof that keeps it its own.
+   */
+  const broadcast = (room: Room): void => {
+    const clients: SessionPeer[] = [...room.seats.values()].map((seat) => ({
+      id: seat.clientId,
+      state: seat.state,
+      connected: seat.socket !== null
+    }))
+
+    for (const seat of room.seats.values()) {
+      seat.socket?.send({
+        type: 'sessionBroadcast',
+        code: room.code,
+        token: seat.token,
+        peers: { you: seat.clientId, clients }
+      })
+    }
+  }
+
+  const mintCode = (): string | null => {
+    for (let attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt++) {
+      const code = createRoomCode()
+      if (!rooms.has(code)) return code
+    }
+
+    return null
+  }
+
+  /** The end of a seat's grace: released, unless a reconnect took it back in the meantime. */
+  const release = (room: Room, clientId: string): void => {
+    const seat = room.seats.get(clientId)
+    if (seat === undefined || seat.socket !== null) return
+
+    room.seats.delete(clientId)
+
+    if (room.seats.size === 0) {
+      rooms.delete(room.code)
+      return
+    }
+
+    broadcast(room)
+  }
 
   /**
    * `initSession`: a fresh room, its maker its first player. A code is never
    * reused and a join never creates, so an unknown code can only ever be refused.
    */
-  init(clientId: string, state: PeerSnapshot, socket: PeerSocket): RoomOutcome {
-    const code = this.mintCode()
+  const init = (clientId: string, state: PeerSnapshot, socket: PeerSocket): RoomOutcome => {
+    const code = mintCode()
     if (code === null) return { ok: false, code: 'room-unavailable' }
 
     const room: Room = { code, seats: new Map() }
-    this.rooms.set(code, room)
+    rooms.set(code, room)
 
-    const seat = this.seat(room, clientId, state, socket)
+    const seated = seat(room, clientId, state, socket)
 
-    return { ok: true, code, token: seat.token }
+    return { ok: true, code, token: seated.token }
   }
 
   /**
@@ -169,37 +263,37 @@ export class RoomRegistry {
    * coming back after a reload holds the token the endpoint gave them; a player
    * who never sat there does not.
    */
-  join(
+  const join = (
     clientId: string,
     code: string,
     state: PeerSnapshot,
     socket: PeerSocket,
     token: string | null
-  ): RoomOutcome {
-    const room = this.rooms.get(normalize(code))
+  ): RoomOutcome => {
+    const room = rooms.get(normalize(code))
     if (room === undefined) return { ok: false, code: 'room-not-found' }
 
-    const seat = room.seats.get(clientId)
+    const held = room.seats.get(clientId)
 
-    if (seat === undefined) {
+    if (held === undefined) {
       if (room.seats.size >= ROOM_CAPACITY) {
         return { ok: false, code: 'room-full' }
       }
 
-      const seated = this.seat(room, clientId, state, socket)
-      this.broadcast(room)
+      const seated = seat(room, clientId, state, socket)
+      broadcast(room)
 
       return { ok: true, code: room.code, token: seated.token }
     }
 
-    if (token === null || token !== seat.token) {
+    if (token === null || token !== held.token) {
       return { ok: false, code: 'room-full' }
     }
 
-    this.reclaim(seat, state, socket)
-    this.broadcast(room)
+    reclaim(held, state, socket)
+    broadcast(room)
 
-    return { ok: true, code: room.code, token: seat.token }
+    return { ok: true, code: room.code, token: held.token }
   }
 
   /**
@@ -212,12 +306,17 @@ export class RoomRegistry {
    * deliver a frame it had already queued, and the board in it is not the holder's
    * any more. Only the socket the seat is on writes to it.
    */
-  relay(code: string, clientId: string, socket: PeerSocket, state: PeerSnapshot): boolean {
-    const room = this.rooms.get(code)
-    const seat = room?.seats.get(clientId)
-    if (room === undefined || seat === undefined || seat.socket !== socket) return false
+  const relay = (
+    code: string,
+    clientId: string,
+    socket: PeerSocket,
+    state: PeerSnapshot
+  ): boolean => {
+    const room = rooms.get(code)
+    const held = room?.seats.get(clientId)
+    if (room === undefined || held === undefined || held.socket !== socket) return false
 
-    seat.state = state
+    held.state = state
 
     for (const other of room.seats.values()) {
       if (other.clientId !== clientId) {
@@ -236,101 +335,15 @@ export class RoomRegistry {
    * The socket is named because a close races the identity that replaced it: a
    * reconnected client's own close must not unseat the seat it has just taken.
    */
-  leave(code: string, clientId: string, socket: PeerSocket): void {
-    const room = this.rooms.get(code)
-    const seat = room?.seats.get(clientId)
-    if (room === undefined || seat === undefined || seat.socket !== socket) return
+  const leave = (code: string, clientId: string, socket: PeerSocket): void => {
+    const room = rooms.get(code)
+    const held = room?.seats.get(clientId)
+    if (room === undefined || held === undefined || held.socket !== socket) return
 
-    seat.socket = null
-    seat.expiry = this.expire(() => this.release(room, clientId))
-    this.broadcast(room)
+    held.socket = null
+    held.expiry = expire(() => release(room, clientId))
+    broadcast(room)
   }
 
-  /** A fresh seat, its socket the one that asked for it and its token freshly minted. */
-  private seat(room: Room, clientId: string, state: PeerSnapshot, socket: PeerSocket): Seat {
-    const seat: Seat = { clientId, token: createSeatToken(), socket, state, expiry: null }
-    room.seats.set(clientId, seat)
-
-    return seat
-  }
-
-  /**
-   * The same identity, on a new socket: the seat is kept — its place in the room,
-   * and which of the two it is — and the socket that holds it moves to the one
-   * asking. The socket left behind is closed with the code that tells it the seat
-   * is not its own any more, so the tab that lost it does not reconnect in a
-   * loop against the tab that took it.
-   */
-  private reclaim(seat: Seat, state: PeerSnapshot, socket: PeerSocket): void {
-    const previous = seat.socket
-
-    if (seat.expiry !== null) {
-      clearTimeout(seat.expiry)
-      seat.expiry = null
-    }
-
-    seat.socket = socket
-    seat.state = state
-
-    if (previous !== null && previous !== socket) {
-      previous.close(SEAT_TAKEN_CLOSE_CODE, 'seat reclaimed')
-    }
-  }
-
-  /** The end of a seat's grace: released, unless a reconnect took it back in the meantime. */
-  private release(room: Room, clientId: string): void {
-    const seat = room.seats.get(clientId)
-    if (seat === undefined || seat.socket !== null) return
-
-    room.seats.delete(clientId)
-
-    if (room.seats.size === 0) {
-      this.rooms.delete(room.code)
-      return
-    }
-
-    this.broadcast(room)
-  }
-
-  /**
-   * Every seat, as each of them is told the room stands — with its own token and
-   * nobody else's: the roster names the players, and only the seat being written
-   * to is told the proof that keeps it its own.
-   */
-  private broadcast(room: Room): void {
-    const clients: SessionPeer[] = [...room.seats.values()].map((seat) => ({
-      id: seat.clientId,
-      state: seat.state,
-      connected: seat.socket !== null
-    }))
-
-    for (const seat of room.seats.values()) {
-      seat.socket?.send({
-        type: 'sessionBroadcast',
-        code: room.code,
-        token: seat.token,
-        peers: { you: seat.clientId, clients }
-      })
-    }
-  }
-
-  private mintCode(): string | null {
-    for (let attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt++) {
-      const code = createRoomCode()
-      if (!this.rooms.has(code)) return code
-    }
-
-    return null
-  }
-
-  /**
-   * A timer that never holds the process open on its own: the server lives
-   * because it serves, and a test that stops the server must not wait out a grace.
-   */
-  private expire(release: () => void): Timer {
-    const timer = setTimeout(release, SEAT_GRACE_MS)
-    timer.unref()
-
-    return timer
-  }
+  return { init, join, relay, leave }
 }

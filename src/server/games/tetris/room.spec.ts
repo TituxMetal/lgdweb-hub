@@ -7,7 +7,7 @@ import {
   ROOM_CODE_LENGTH,
   type ServerMessage
 } from '~/shared/tetrisProtocol'
-import { createRoomCode, type PeerSocket, RoomRegistry } from './room'
+import { createRoomCode, createRoomRegistry, type PeerSocket } from './room'
 
 /**
  * The generator on its own, because the integration test can only mint a couple
@@ -64,9 +64,9 @@ const board: PeerSnapshot = {
  * endpoint's integration test drives the wire, and a frame a socket had already
  * queued before its close is not a thing the wire can be made to produce.
  */
-describe('RoomRegistry relay', () => {
+describe('createRoomRegistry relay', () => {
   it('refuses a board from a socket the seat has moved off', () => {
-    const registry = new RoomRegistry()
+    const registry = createRoomRegistry()
     const host = connection()
     const guest = connection()
 
