@@ -29,6 +29,6 @@ bun run build && bun run start   # http://127.0.0.1:3000, nothing else running
 
 ## Deployment
 
-The site ships as one container image on the author's server, behind Nginx Proxy Manager on
-`lgdweb.fr`. See [`docs/deploy.md`](./docs/deploy.md) for the registry, the compose file and the
-manual rollout.
+The site ships as one container image on the author's server, served at `hub.lgdweb.fr` behind
+Nginx Proxy Manager. See [`docs/deployment.md`](./docs/deployment.md) for the registry, the
+compose file and the manual rollout.
