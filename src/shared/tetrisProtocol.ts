@@ -209,7 +209,9 @@ const ERROR_CODES: readonly TetrisErrorCode[] = [
  */
 const asFrame = (value: unknown): Record<string, unknown> | null =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
+    ? // A parsed JSON object is exactly the field map the frame reader indexes; the
+      // guard above has already ruled out null and arrays.
+      (value as Record<string, unknown>)
     : null
 
 const isIdentifier = (value: unknown): value is string =>
@@ -224,6 +226,8 @@ const isSeatToken = (value: unknown): value is string | null =>
   (typeof value === 'string' && value.length > 0 && value.length <= MAX_TOKEN_LENGTH)
 
 const isPeerCell = (value: unknown): value is PeerCell =>
+  // `includes` narrows nothing on an unknown input; the membership check itself is
+  // what proves the value is one of the seven tetrominoes.
   value === null || TETROMINOES.includes(value as Tetromino)
 
 const isPeerGrid = (value: unknown): value is PeerGrid =>
@@ -232,6 +236,8 @@ const isPeerGrid = (value: unknown): value is PeerGrid =>
   value.every((row) => Array.isArray(row) && row.length === GRID_WIDTH && row.every(isPeerCell))
 
 const isPeerStatus = (value: unknown): value is PeerStatus =>
+  // As for a cell: the check is the proof, and the cast is only the array's
+  // membership parameter.
   PEER_STATUSES.includes(value as PeerStatus)
 
 /**
@@ -395,6 +401,7 @@ export const parseServerMessage = (raw: string): ServerMessage | null => {
 }
 
 const isTetrisErrorCode = (value: unknown): value is TetrisErrorCode =>
+  // The closed list is the proof of membership; the cast names the type it proves.
   ERROR_CODES.includes(value as TetrisErrorCode)
 
 const isRecoveryAction = (value: unknown): value is RecoveryAction | null =>
