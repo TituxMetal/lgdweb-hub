@@ -42,13 +42,16 @@ export const useChapterContent = (storyId: string, chapterId: string): ChapterCo
     let current = true
     setContent(LOADING)
 
-    load()
-      .then((text) => {
+    const read = async (): Promise<void> => {
+      try {
+        const text = await load()
         if (current) setContent({ state: 'ready', text })
-      })
-      .catch(() => {
+      } catch {
         if (current) setContent({ state: 'error', text: null })
-      })
+      }
+    }
+
+    void read()
 
     return () => {
       current = false
