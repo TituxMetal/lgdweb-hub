@@ -45,7 +45,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/server/index.ts", "vite.config.ts"],
+      "includes": ["vite.config.ts"],
       "linter": {
         "rules": {
           "style": {
